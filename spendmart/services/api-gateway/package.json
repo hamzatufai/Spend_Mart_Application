@@ -1,0 +1,16 @@
+{
+  "name": "spendmart-api-gateway",
+  "version": "1.0.0",
+  "description": "Single entry point for SpendMart; enforces sign-in on protected routes",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "http-proxy-middleware": "^2.0.6",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

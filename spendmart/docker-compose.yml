@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  auth-service:
+    build: ./services/auth-service
+    environment:
+      - PORT=4001
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me}
+    ports:
+      - "4001:4001"
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./services/api-gateway
+    environment:
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me}
+      - AUTH_SERVICE_URL=http://auth-service:4001
+      - EXPENSE_SERVICE_URL=http://expense-service:4002
+    ports:
+      - "4000:4000"
+    depends_on:
+      - auth-service
+    restart: unless-stopped
+
+  # expense-service, stats-service and frontend are added in later chunks
