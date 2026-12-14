@@ -33,6 +33,7 @@ if (!process.env.JWT_SECRET) {
 const expenses = new Map();
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({ origin: CLIENT_ORIGIN }));
 app.use(express.json({ limit: "20kb" }));
