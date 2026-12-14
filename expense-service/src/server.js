@@ -35,7 +35,7 @@ const expenses = new Map();
 const app = express();
 app.set("trust proxy", 1);
 app.use(helmet());
-app.use(cors({ origin: CLIENT_ORIGIN }));
+app.use(cors({ origin: CLIENT_ORIGIN.split(",").map((s) => s.trim()) }));
 app.use(express.json({ limit: "20kb" }));
 
 app.get("/health", (_req, res) =>
@@ -207,6 +207,11 @@ app.use((err, _req, res, _next) => {
     .json({ message: "Something went wrong on the server." });
 });
 
-app.listen(PORT, () =>
-  console.log(`Expense service running at http://localhost:${PORT}`),
-);
+// On Vercel serverless, export the app instead of listening on a port.
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () =>
+    console.log(`Expense service running at http://localhost:${PORT}`),
+  );
+}
+
+export default app;
